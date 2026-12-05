@@ -1,0 +1,95 @@
+{% extends 'users/userbase.html' %}
+{% load static %}
+
+{% block contents %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classification of Grapevine Leaf Images</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h2{
+            color:yellow;
+            text-align: center;
+            text-decoration: underline;
+            text-decoration-color:white;
+            font-size: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: white;
+            font-size: 20px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+
+        .form-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .form-group > div {
+            flex: 1;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto; /* Center the button */
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        #result {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Classification of Grapevine Leaf form</h2>
+    <form id="predictionForm" action="{% url 'classification' %}" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <div>
+                <label for="upload image" >Upload image</label>
+                <input type="file" id="title" name="img" required>           
+                   
+         </div>
+        </div>
+    
+        <button type="submit">Classify</button>
+    </form>
+    <center>
+        <!-- {% if saved_image %} -->
+        <!-- path is:<p>{{saved_image}}</p> -->
+
+        <!-- <img src="{{saved_image}}" height="450px" width="450px" alt="path error"> -->
+        <!-- {% else %} -->
+        <!-- <p>Some thing error</p> -->
+        <!-- {% endif %} -->
+    <h1 style="color: rgb(255, 255, 255);">{{prediction_result}} </h1>
+</center>
+</body>
+</html>
+{% endblock %}

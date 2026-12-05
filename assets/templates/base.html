@@ -1,0 +1,31 @@
+{%load static%}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Classification of Grapevine Leaf Images</title>
+    <link href="{%static 'style.css'%}" rel="stylesheet" type="text/css"/>
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+</head>
+<body>
+<div id="wrap">
+    <div id="masthead">
+        <h1 style="font-family: 'Times New Roman', Times, serif; font-size:4em; color:rgb(255, 0, 221); text-align:center">Classification of Grapevine Leaf Images</h1>
+    </div>
+    <div id="container">
+        <div id="menu">
+            <ul>
+                <li class=""><a href="{% url 'index' %}">Home</a></li>
+                <li class=""><a href="{% url 'userlogin' %}">User</a></li>
+                <li class=""><a href="{% url 'adminlogincheck' %}">Admin</a></li>
+                <li class=""><a href="{% url 'register' %}">Register</a></li>
+
+            </ul>
+        </div>
+
+      {%block contents%}
+      {%endblock%}
+    </div>
+</div>
+
+</body>
+</html>
